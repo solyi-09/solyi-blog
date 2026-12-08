@@ -11,23 +11,56 @@ const config = {
 	path: Astro.props.path,
 	dark: "html.dark",
 	wordLimit: ["2", "300"],
-	...(commentConfig.waline?.visitorCount ? { pageview: true } : {}),
+	// 浏览量改由下方 pageviewCount 单独处理，以便区分「只读取」和「读取并 +1」
+	pageview: false,
 };
+
+// 是否显示浏览量
+const showPageview = Boolean(commentConfig.waline?.visitorCount);
+// 只有生产构建才计数，pnpm dev 时只读取不 +1
+const countInThisBuild = import.meta.env.PROD;
 ---
 <!-- Waline -->
 <div class="relative w-full">
   <div id="waline"></div>
   <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
-  <script type="module" is:inline define:vars={{ config }}>
-    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
-    const requestedPath = new URLSearchParams(window.location.search).get("path");
+  <script type="module" is:inline define:vars={{ config, showPageview, countInThisBuild }}>
+    import { init, pageviewCount } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+    const params = new URLSearchParams(window.location.search);
+    const requestedPath = params.get("path");
     const effectiveConfig = requestedPath
       ? { ...config, path: requestedPath }
       : config;
+
+    // 本浏览器不计数开关：在任意带评论区的页面地址后加 ?nocount=on 开启，?nocount=off 关闭
+    const NO_COUNT_KEY = "waline-no-count";
+    let skipThisBrowser = false;
+    try {
+      const noCount = params.get("nocount");
+      if (noCount === "on") localStorage.setItem(NO_COUNT_KEY, "1");
+      if (noCount === "off") localStorage.removeItem(NO_COUNT_KEY);
+      skipThisBrowser = localStorage.getItem(NO_COUNT_KEY) === "1";
+    } catch {
+      // 隐私模式等禁用 localStorage 的情况，按正常访客计数
+    }
+
     try {
       init(effectiveConfig);
     } catch (error) {
       console.error("[Waline] Failed to initialize:", error);
+    }
+
+    if (showPageview) {
+      try {
+        pageviewCount({
+          serverURL: effectiveConfig.serverURL,
+          path: effectiveConfig.path,
+          lang: effectiveConfig.lang,
+          update: countInThisBuild && !skipThisBrowser,
+        });
+      } catch (error) {
+        console.error("[Waline] Failed to load pageview:", error);
+      }
     }
   </script>
 </div>

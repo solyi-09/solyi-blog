@@ -21,7 +21,7 @@ export const displaySettingsConfig: DisplaySettingsConfig =
 		// 无需改动本文件：PUBLIC_DISPLAY_SETTINGS=true
 		// 环境变量优先级更高，未设置或取值无法识别时使用这里的值
 		// 生产环境建议默认关闭，只在开发调试环境开启用来预览效果
-		enable: false,
+		enable: true,
 
 		// ── 外观 (Appearance) ──────────────────────────────────
 
@@ -29,7 +29,7 @@ export const displaySettingsConfig: DisplaySettingsConfig =
 		themeColorSwitchable: true,
 
 		// 文章列表布局切换开关
-		layoutSwitchable: true,
+		layoutSwitchable: false,
 
 		// 卡片边框和阴影开关
 		cardBorderSwitchable: true,
@@ -46,7 +46,7 @@ export const displaySettingsConfig: DisplaySettingsConfig =
 		fullscreenLayoutSwitchable: true,
 
 		// 水波纹动画开关
-		wavesSwitchable: true,
+		wavesSwitchable: false,
 
 		// 渐变过渡效果开关
 		gradientSwitchable: true,

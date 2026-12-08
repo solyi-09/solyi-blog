@@ -2,7 +2,7 @@
 title: solyi
 published: 2026-08-02
 pinned: true
-description: 理想主义的花最终会盛开在浪漫主义的土壤里,我的热情永远不会熄灭在现实的平凡之中。
+description: 理想主义的花最终会盛开在浪漫主义的土壤里，我的热情永远不会熄灭在现实的平凡之中。
 tags: [Markdown, Solyi, 博客, 生活]
 category: 博客
 draft: false

@@ -1,7 +1,7 @@
 ---
 title: 记录真正离职的第一天
 published: 2026-08-01
-pinned: true
+pinned: false
 description: 一毕业就开始的工作终于可以休息了，之后的日子也要重新规划一下！
 tags: [Markdown, Solyi, 博客, 生活]
 category: 离职日志

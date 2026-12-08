@@ -36,88 +36,17 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
-	//社交及其子菜单
+	// 动态（更新频繁，直接放在顶层）
+	links.push(LinkPresets.Dynamic);
+
+	// 项目及其子菜单
 	links.push({
-		name: "社交",
+		name: "项目",
 		url: "#",
-		icon: "material-symbols:group",
+		icon: "material-symbols:rocket-launch",
 		children: [
-			// 友链
-			LinkPresets.Friends,
-
-			// 留言
-			LinkPresets.Guestbook,
-		],
-	});
-
-	// 我的及其子菜单
-	links.push({
-		name: "我的",
-		url: "#",
-		icon: "material-symbols:person",
-		children: [
-			// 动态
-			LinkPresets.Dynamic,
-
-			// 项目
+			// 项目展示页
 			LinkPresets.Projects,
-
-			// 相册
-			LinkPresets.Gallery,
-
-			// 书签导航
-			LinkPresets.Booknav,
-
-			// 哔哩哔哩追番
-			LinkPresets.Bilibili,
-
-			// 番组计划
-			LinkPresets.Bangumi,
-
-			// 视频收藏
-			LinkPresets.Favorites,
-
-			// VNDB
-			LinkPresets.VNDB,
-
-			// MyAnimeList
-			LinkPresets.MAL,
-		],
-	});
-
-	// 关于及其子菜单
-	links.push({
-		name: "关于",
-		url: "#",
-		icon: "material-symbols:info",
-		children: [
-			// 打赏
-			LinkPresets.Sponsor,
-
-			// 关于页面
-			LinkPresets.About,
-		],
-	});
-
-	// 自定义导航栏链接
-	links.push({
-		name: "链接",
-		url: "#",
-		icon: "material-symbols:link",
-		// 子菜单
-		children: [
-			// {
-			// 	name: "GitHub",
-			// 	url: "https://github.com/CuteLeaf/Firefly",
-			// 	external: true,
-			// 	icon: "fa7-brands:github",
-			// },
-			// {
-			// 	name: "QQ交流群",
-			// 	url: "https://qm.qq.com/q/ZGsFa8qX2G",
-			// 	external: true,
-			// 	icon: "fa7-brands:qq",
-			// },
 			{
 				name: "celebrate网站",
 				url: "https://celebrate.solyi.cc/home",
@@ -130,6 +59,55 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				external: true,
 				icon: "material-symbols:docs",
 			},
+		],
+	});
+
+	// 收藏及其子菜单
+	links.push({
+		name: "收藏",
+		url: "#",
+		icon: "material-symbols:collections-bookmark",
+		children: [
+			// 相册
+			LinkPresets.Gallery,
+
+			// 书签导航
+			LinkPresets.Booknav,
+
+			// 视频收藏
+			LinkPresets.Favorites,
+
+			// 哔哩哔哩追番（页面关闭时自动隐藏）
+			LinkPresets.Bilibili,
+
+			// 番组计划（页面关闭时自动隐藏）
+			LinkPresets.Bangumi,
+
+			// VNDB（页面关闭时自动隐藏）
+			LinkPresets.VNDB,
+
+			// MyAnimeList（页面关闭时自动隐藏）
+			LinkPresets.MAL,
+		],
+	});
+
+	// 关于及其子菜单
+	links.push({
+		name: "关于",
+		url: "#",
+		icon: "material-symbols:info",
+		children: [
+			// 关于页面
+			LinkPresets.About,
+
+			// 友链
+			LinkPresets.Friends,
+
+			// 留言
+			LinkPresets.Guestbook,
+
+			// 打赏
+			LinkPresets.Sponsor,
 		],
 	});
 

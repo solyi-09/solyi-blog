@@ -91,12 +91,21 @@ export const siteConfig: SiteConfig = {
 	// 如果启用了OpenGraph图片功能，数组中需要包含png格式的favicon图标
 	favicon: [
 		{
-			// 图标文件路径
-			src: "/favicon/firefly-32.png",
-			// 可选，指定主题 'light' | 'dark'
-			// theme: "light",
-			// 可选，图标大小
-			// sizes: "32x32",
+			// 首个 PNG 同时用作 Apple 触屏图标
+			src: "/favicon/sun-180.png",
+			sizes: "180x180",
+		},
+		{
+			src: "/favicon/sun-16.png",
+			sizes: "16x16",
+		},
+		{
+			src: "/favicon/sun-32.png",
+			sizes: "32x32",
+		},
+		{
+			src: "/favicon/sun-192.png",
+			sizes: "192x192",
 		},
 	],
 

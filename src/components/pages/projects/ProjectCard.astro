@@ -94,13 +94,13 @@ const coverClass = gridCoverFullWidth
   <div class="post-card-content p-4 flex flex-col flex-1 min-h-0">
     <a
       href={detailUrl}
-      class="post-card-title font-bold text-[1.35rem] leading-[1.75rem] text-black/90 dark:text-white/90 line-clamp-1 hover:text-(--primary) transition-colors flex-1 min-w-0"
+      class="post-card-title font-bold text-[1.35rem] leading-[1.75rem] text-black/90 dark:text-white/90 line-clamp-1 hover:text-(--primary) transition-colors min-w-0"
     >
       {title}
     </a>
 
-    <!-- 时间 + 标签-->
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-1">
+    <!-- 时间 + 标签（固定上下两行）-->
+    <div class="flex flex-col items-start gap-y-2 mt-1">
       {published && (
         <div class="flex items-center">
           <div class="meta-icon">
