@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="55%" r="60%">
+      <stop offset="0%" stop-color="#142d46"/>
+      <stop offset="100%" stop-color="#081320"/>
+    </radialGradient>
+    <radialGradient id="sphereGrad" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#1c4560"/>
+      <stop offset="65%" stop-color="#10293d"/>
+      <stop offset="100%" stop-color="#091928"/>
+    </radialGradient>
+    <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="760" height="360" rx="14" fill="url(#bgGlow)"/>
+
+  <!-- Subtle stars -->
+  <g fill="#cfe8ff" opacity="0.45">
+    <circle cx="52" cy="48" r="1.2"/>
+    <circle cx="138" cy="34" r="1"/>
+    <circle cx="660" cy="42" r="1.4"/>
+    <circle cx="710" cy="110" r="1"/>
+    <circle cx="84" cy="296" r="1.1"/>
+    <circle cx="690" cy="304" r="1.3"/>
+    <circle cx="548" cy="64" r="0.9"/>
+  </g>
+
+  <!-- Title -->
+  <text x="32" y="38" fill="#e6f2fc" font-size="16" font-weight="700" font-family="system-ui, -apple-system, sans-serif">
+    经纬度线性插值 vs 球面大圆插值（SLERP）
+  </text>
+  <text x="32" y="58" fill="#8ea8c2" font-size="12" font-family="system-ui, -apple-system, sans-serif">
+    以「北京 (116.46°E, 39.92°N) → 巴黎 (2.35°E, 48.86°N)」为例
+  </text>
+
+  <!-- Sphere -->
+  <g transform="translate(260, 198)">
+    <circle r="126" fill="url(#sphereGrad)" stroke="#3e7294" stroke-opacity="0.45" stroke-width="1.5"/>
+
+    <!-- Graticule parallels -->
+    <ellipse cx="0" cy="-64" rx="108" ry="22" fill="none" stroke="#4f88ad" stroke-opacity="0.22" stroke-dasharray="3 4"/>
+    <ellipse cx="0" cy="-16" rx="124" ry="28" fill="none" stroke="#4f88ad" stroke-opacity="0.24" stroke-dasharray="3 4"/>
+    <ellipse cx="0" cy="38" rx="119" ry="26" fill="none" stroke="#4f88ad" stroke-opacity="0.18" stroke-dasharray="3 4"/>
+
+    <!-- Graticule meridians -->
+    <ellipse cx="0" cy="0" rx="52" ry="126" fill="none" stroke="#4f88ad" stroke-opacity="0.2" stroke-dasharray="3 4"/>
+    <ellipse cx="0" cy="0" rx="98" ry="126" fill="none" stroke="#4f88ad" stroke-opacity="0.16" stroke-dasharray="3 4"/>
+
+    <!-- Latitude labels -->
+    <text x="-118" y="-66" fill="#6f9bb8" font-size="10" font-family="ui-monospace, monospace">60°N</text>
+    <text x="-122" y="-12" fill="#6f9bb8" font-size="10" font-family="ui-monospace, monospace">45°N</text>
+
+    <!-- Linear lat/lng path (drifting south, off the great circle) -->
+    <path d="M 78 -6 Q -2 -18 -76 -30" fill="none" stroke="#f87171" stroke-width="2.2" stroke-dasharray="6 5"/>
+    <circle cx="-2" cy="-18" r="4" fill="#f87171"/>
+
+    <!-- SLERP Great-Circle arc (arching north above 60°N) -->
+    <path d="M 78 -6 Q 4 -106 -76 -30" fill="none" stroke="#b1edf5" stroke-width="3" filter="url(#cyanGlow)"/>
+    <circle cx="2" cy="-62" r="4.5" fill="#b1edf5" stroke="#0b1727" stroke-width="1.5"/>
+
+    <!-- Beijing point -->
+    <circle cx="78" cy="-6" r="5.5" fill="#68aec9" stroke="#e6f8ff" stroke-width="1.5"/>
+    <text x="88" y="4" fill="#dcebf7" font-size="12" font-weight="600" font-family="system-ui, sans-serif">北京</text>
+    <text x="88" y="18" fill="#8ea8c2" font-size="10" font-family="ui-monospace, monospace">39.9°N</text>
+
+    <!-- Paris point -->
+    <circle cx="-76" cy="-30" r="6" fill="#f2d6a0" stroke="#0b1727" stroke-width="1.5"/>
+    <text x="-108" y="-38" fill="#f4e5c6" font-size="12" font-weight="600" font-family="system-ui, sans-serif">巴黎</text>
+    <text x="-114" y="-24" fill="#8ea8c2" font-size="10" font-family="ui-monospace, monospace">48.9°N</text>
+
+    <!-- Midpoint callouts -->
+    <text x="12" y="-70" fill="#b1edf5" font-size="11" font-weight="600" font-family="system-ui, sans-serif">SLERP 中点 ≈ 61.5°N</text>
+    <text x="-38" y="4" fill="#fca5a5" font-size="11" font-weight="600" font-family="system-ui, sans-serif">线性中点 ≈ 44.4°N</text>
+  </g>
+
+  <!-- Right comparison card -->
+  <g transform="translate(454, 96)">
+    <rect width="276" height="224" rx="12" fill="#0d1e31" stroke="#3b6584" stroke-opacity="0.45"/>
+
+    <g transform="translate(18, 26)">
+      <line x1="0" y1="6" x2="26" y2="6" stroke="#b1edf5" stroke-width="3"/>
+      <text x="34" y="10" fill="#e6f5fc" font-size="13" font-weight="700" font-family="system-ui, sans-serif">大圆插值（SLERP）</text>
+      <text x="0" y="32" fill="#9fb6cc" font-size="11.5" font-family="system-ui, sans-serif">• 与 lines3D 球面弧线严格共面</text>
+      <text x="0" y="52" fill="#9fb6cc" font-size="11.5" font-family="system-ui, sans-serif">• 中点自然北抬至西伯利亚上空</text>
+      <text x="0" y="72" fill="#9fb6cc" font-size="11.5" font-family="system-ui, sans-serif">• 配合 unwrapDegrees 无惧 ±180°</text>
+    </g>
+
+    <line x1="18" y1="116" x2="258" y2="116" stroke="#3b6584" stroke-opacity="0.35"/>
+
+    <g transform="translate(18, 138)">
+      <line x1="0" y1="6" x2="26" y2="6" stroke="#f87171" stroke-width="2.4" stroke-dasharray="5 4"/>
+      <text x="34" y="10" fill="#fecaca" font-size="13" font-weight="700" font-family="system-ui, sans-serif">经纬度线性插值（默认）</text>
+      <text x="0" y="32" fill="#9fb6cc" font-size="11.5" font-family="system-ui, sans-serif">• 镜头偏离弧线，中段流光跑出视野</text>
+      <text x="0" y="52" fill="#9fb6cc" font-size="11.5" font-family="system-ui, sans-serif">• 跨太平洋 (+170°→-170°) 反向狂转</text>
+      <text x="0" y="72" fill="#9fb6cc" font-size="11.5" font-family="system-ui, sans-serif">• targetCoord 残留会劫持手动拖拽</text>
+    </g>
+  </g>
+</svg>
