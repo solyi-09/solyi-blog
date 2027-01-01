@@ -7,7 +7,7 @@ tags: [移动端, PWA, 浏览器兼容, User-Agent, Vue3, 避坑, Celebrate]
 category: 前端实战
 series: Celebrate 前端工程实战
 seriesOrder: 3
-draft: true
+draft: false
 ---
 
 如果你在项目里做过 **PWA「添加到桌面」引导**、**微信/QQ 内置浏览器跳出提示**，或者**拦截会劫持 `<video>` 播放器的国产浏览器**，大概率写过类似这样的“自信代码”：

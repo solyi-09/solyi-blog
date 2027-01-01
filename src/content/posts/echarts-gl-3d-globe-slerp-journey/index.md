@@ -7,7 +7,7 @@ tags: [ECharts-GL, WebGL, 图形学, 前端算法, Vue3, Celebrate]
 category: 前端实战
 series: Celebrate 前端工程实战
 seriesOrder: 1
-draft: true
+draft: false
 ---
 
 <!-- 建议后续补充一张 3D 星空地球航线实拍封面图放到同目录（如 cover.webp），并在 frontmatter 中填 image: ./cover.webp -->

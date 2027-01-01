@@ -7,7 +7,7 @@ tags: [前端算法, SVG, 几何, Vue3, CSS, Celebrate]
 category: 前端实战
 series: Celebrate 前端工程实战
 seriesOrder: 2
-draft: true
+draft: false
 ---
 
 <!-- 建议后续补充一张心声墙词云在明/暗模式下的实拍图放到同目录（如 cover.webp），并在 frontmatter 填 image: ./cover.webp -->

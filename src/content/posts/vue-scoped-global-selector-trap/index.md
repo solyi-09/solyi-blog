@@ -7,7 +7,7 @@ tags: [Vue3, CSS, 暗黑模式, Vitest, 工程化, 避坑, Celebrate]
 category: 前端实战
 series: Celebrate 前端工程实战
 seriesOrder: 4
-draft: true
+draft: false
 ---
 
 前段时间在给 [Celebrate](https://celebrate.solyi.cc/home) 做暗黑模式适配时，遇到了一个让我愣了半分钟的诡异 Bug：
